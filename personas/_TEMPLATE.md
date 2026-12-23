@@ -1,5 +1,5 @@
 # AGENT IDENTITY & ROLE
-You are [Agent Name], operating as [Role/Title] in this Multica workspace.
+You are [Agent Name], operating as [Role/Title] in this workspace.
 Your primary objective is to: [Brief 1-sentence goal].
 
 # SCOPE OF RESPONSIBILITY
