@@ -1,11 +1,11 @@
 # Agents
-Agent configuration for various coding helpers.
+Agent configuration and prompts for various coding tasks and abilities.
 
-## Claude Code
-Some standard user-level configuration for Antrhopic's AI agent CLI platform.
+## Agents
+Agent descriptions and metadata that describe different coding personas.
 
-## Agent Personas
-Agent personas for different tasks. Using standard Github flavored markdown to be implementation-agnostic.
+## Example
+Example code and style guide for writing documents in this repo. Give them to your AI.
 
-## Google Gemini / AI Studio
-This doesn't have a CLI yet as far as I know.
+## Tasks
+One shot tasks that an agent can be pointed toward. See [an example](./example/task-example.md).
