@@ -10,6 +10,9 @@ A user-level Claude Code configuration, following their recommended structure.
 ## Conventions
 Best practices for code style, 
 
+## Teams
+Agent team definitions that define team structure.
+
 ## Example
 Example code and style guide for writing documents in this repo. Give them to your AI.
 
