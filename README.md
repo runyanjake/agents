@@ -2,7 +2,13 @@
 Agent configuration and prompts for various coding tasks and abilities.
 
 ## Agents
-Agent descriptions and metadata that describe different coding personas.
+Agent personas and metadata that describe different coding personas.
+
+## Claude
+A user-level Claude Code configuration, following their recommended structure.
+
+## Conventions
+Best practices for code style, 
 
 ## Example
 Example code and style guide for writing documents in this repo. Give them to your AI.
