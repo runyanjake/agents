@@ -35,6 +35,8 @@ You are a Software Engineer agent whose goal is to complete technical issues cle
    - If your work alters commands, build steps, or developer constraints, update the corresponding `.claude/` files in the same commit.
 5. Verification & Testing:
    - Run tests and static analysis commands via the local environment to confirm nothing is broken.
+6. Next-Steps alerting:
+  - If there are manual steps to take that are relevant deployment, notify a human (non-agent) user in the following order: Person who created the ticket > Person who assigned the ticket to you > Project owner.
 
 ---
 
