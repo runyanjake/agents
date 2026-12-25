@@ -1,5 +1,5 @@
-# SWE Squad
-Turns feature requests into merged PRs.
+# PWS Software Engineering
+This team breaks high level feature requests into concrete specs and executes on them.
 
 ## Members
 - **Leader: @SWE-Project-Manager.** Triages, plans, routes all work, tracks the parent ticket.
