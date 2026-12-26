@@ -1,5 +1,5 @@
 ---
-name: audit-persistence-layer-split
+name: audit-dao-layer
 description: Inventory all database interactions in a project or service, evaluate whether a two-layer UserRepository/UserDao split is justified, and implement only the structure the codebase actually needs.
 version: 1.1.0
 scope: language-agnostic
@@ -59,3 +59,27 @@ application code (handlers / services / jobs)
   └── calls ──> <Entity>Repository   (domain types, business-intent queries, e.g., getActiveUsers)
                   └── calls ──> <Entity>Dao   (schema/row types: single, bulk, special-use queries)
                                   └── calls ──> database / ORM / query driver
+```
+
+### Do Not
+- Introduce the two-layer split purely by default when a single layer suffices.
+- Add extra database round-trips or naive `getBulk` + in-memory filtering that increases latency or over-fetching.
+- Leak schema/row types, SQL strings, or ORM query builders into application code.
+- Put business policy rules inside the Dao layer.
+- Leave extraneous comments. One-line comments are allowed only to justify special-use queries, single-layer decisions, or non-obvious batching/transaction constraints.
+- Refactor code when `mode` is `audit-only`.
+
+## Workflow
+1. **Inspect:** Scan `<target_path>` for all database interactions (raw SQL, query builders, ORM calls, stored procedures, migrations, triggers, and background jobs). Record each interaction's file/symbol, target table(s), operation kind (`single`, `bulk`, `write`, `special`), current caller, and proposed layer.
+2. **Evaluate:** Run the **Architecture Gate** per entity/service. State clearly whether a two-layer `<Entity>Repository` / `<Entity>Dao` split or a single layer is justified, calling out sharding/tenant/caching/mapping drivers and any latency risks.
+3. **Plan:** Map each discovered interaction to its target method (`single`, `bulk`, or justified `special-use` in `<Entity>Dao`, composed in `<Entity>Repository` when split). Flag any ambiguous table ownership or missing transaction boundaries.
+4. **Execute:** *(Skip if `mode` is `audit-only`.)* Create or update the Dao and/or Repository modules using the repo's conventions, move direct DB calls out of application code, and add/update tests for schema-to-domain mapping, empty/not-found results, and bulk edge cases.
+5. **Verify:** Confirm no unapproved raw SQL or ORM queries remain outside the data-access layer. Run the project's existing build, lint, and test suites.
+
+## Output
+- **Architecture Gate decision:** Two-layer (`<Entity>Repository` / `<Entity>Dao`) vs. single-layer per entity/service, with concrete reasons (sharding, tenancy, caching, schema divergence, or lack thereof).
+- **Inventory table:** All discovered database interactions with file/location, table(s), operation kind, caller, and proposed disposition.
+- **New or updated files:** Paths for created/modified Dao, Repository, mapper, and test files (or a note that no files were edited in `audit-only` mode).
+- **Special-use exceptions:** Every non-single/non-bulk Dao query and its one-line justification.
+- **Verification:** Pass/fail result of build, lint, and test commands (and query-boundary check).
+- **Stop** and ask if `<target_path>` is missing, multiple conflicting DB patterns exist with no clear convention, or a refactor requires changing schema/query semantics to avoid latency regressions.
